@@ -21,6 +21,7 @@ export const COMP_GRANTS = {
   'erenhdeniz@gmail.com': { is_premium: true, coach_pass: true },
   'simontallfig@gmail.com': { is_premium: true, coach_pass: true },
   'aj.360.gameplan@gmail.com': { is_premium: true },
+  'cinartarkan4@gmail.com': { is_premium: true },
 };
 
 export function withCompGrants(data, email) {
