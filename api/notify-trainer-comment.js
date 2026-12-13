@@ -21,6 +21,7 @@ import { replyPayload, withinThrottle } from './_coachPush.js';
 import { rateLimit, tooManyRequests } from './_rateLimit.js';
 import { handleCommunityEvent, resendSender, supabaseStore } from './_communityNotify.js';
 import { handleReportEvent, supabaseReportStore, githubClient } from './_reportNotify.js';
+import { handleCors } from './_cors.js';
 
 async function sendToSubscriptions(supabase, subs, payload) {
   const body = JSON.stringify(payload);
@@ -47,6 +48,7 @@ async function subscriptionsFor(supabase, userId) {
 }
 
 export default async function handler(req, res) {
+  if (handleCors(req, res)) return;
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
     return;

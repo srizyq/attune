@@ -1,3 +1,4 @@
+import { apiUrl } from './siteUrl';
 // fetch with a deadline. A bare fetch() waits forever on a hung connection, so
 // a stalled food lookup or AI scan leaves its spinner up with no way out. This
 // aborts after `timeoutMs` (default 45s — AI scans are slow) and throws an
@@ -16,7 +17,7 @@ export async function fetchWithTimeout(url, options = {}) {
     else signal.addEventListener('abort', onCallerAbort, { once: true });
   }
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    return await fetch(apiUrl(url), { ...init, signal: controller.signal });
   } catch (err) {
     if (timedOut) throw new Error('The request timed out. Check your connection and try again.', { cause: err });
     throw err;

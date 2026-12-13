@@ -9,6 +9,7 @@
 
 import { getFatSecretToken } from "./_fatsecretAuth.js";
 import { rateLimitByIp, tooManyRequests } from "./_rateLimit.js";
+import { handleCors } from './_cors.js';
 
 const SCOPE = "basic premier";
 
@@ -29,6 +30,7 @@ async function searchFoods(query, region, token) {
 }
 
 export default async function handler(req, res) {
+  if (handleCors(req, res)) return;
   const query = req.query?.q;
   if (!query || !query.trim()) {
     res.status(400).json({ error: "Missing query parameter 'q'" });

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { addFoodLog, deleteFoodLog, updateFoodLog, moveFoodLogsToSlot, getFoodLogsForDate, getDaySlots, createDaySlot, updateDaySlot, deleteDaySlot } from '../lib/db';
+import { successHaptic } from '../lib/haptics';
 import { mealFromDate } from '../lib/mealTime';
 import { mapSlotRow, buildSlotTimeline } from '../lib/daySlots';
 import { extendedFromRow, EXTENDED_KEYS } from '../lib/microNutrients';
@@ -241,6 +242,7 @@ export function useFoodLogs(date, { supplements = false } = {}) {
     const dayAtLog = key;
     mutateLogs(dayAtLog, (rows) => [...rows, tempRow]);
 
+    successHaptic();
     track('food_logged', { source: food.source || 'manual' });
     const promise = addFoodLog(user.id, entry).then((created) => {
       pendingSaves.delete(tempId);

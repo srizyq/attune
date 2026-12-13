@@ -15,6 +15,7 @@ import { withTrial } from '../src/lib/trial.js';
 import { withCoachProAccess } from '../src/lib/proAccess.js';
 import { rateLimit, rateLimitByIp, AI_REQUESTS_PER_MINUTE, AI_REQUESTS_PER_IP_PER_MINUTE, tooManyRequests } from './_rateLimit.js';
 import { cleanItems, buildMicrosPrompt, parseMicros } from './_aiMicros.js';
+import { handleCors } from './_cors.js';
 
 // Constructed lazily, after the config check below, rather than at module
 // load — the SDK throws immediately if ANTHROPIC_API_KEY is missing, which
@@ -53,6 +54,7 @@ function samePeriod(periodStart, today) {
 }
 
 export default async function handler(req, res) {
+  if (handleCors(req, res)) return;
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
     return;

@@ -23,6 +23,7 @@ import FoodSearch from "./pages/FoodSearch";
 import DailyLog from "./pages/DailyLog";
 import { locationChanged, isPageTransition } from './lib/routeTransition';
 import { rememberScreen } from './lib/lastScreen';
+import { setSwipeBack, justSwipedBack } from './lib/swipeBack';
 import Toast from './components/Toast';
 import { onAppToast } from './lib/appToast';
 import { preloadPages } from './lib/preloadPages';
@@ -120,7 +121,7 @@ function AnimatedRoutes() {
   const [renderedLocation, setRenderedLocation] = useState(location);
   const [animClass, setAnimClass] = useState('');
 
-  useEffect(() => { rememberScreen(location.pathname); }, [location.pathname]);
+  useEffect(() => { rememberScreen(location.pathname); setSwipeBack(location.pathname); }, [location.pathname]);
 
   const { user } = useAuth();
   const signedIn = !!user;
@@ -150,7 +151,7 @@ function AnimatedRoutes() {
     // showing the current page until it has, instead of flashing an empty screen.
     startTransition(() => {
       setRenderedLocation(location);
-      setAnimClass(direction);
+      setAnimClass(navType === 'POP' && justSwipedBack() ? '' : direction);
     });
   }, [location, renderedLocation, navType]);
 

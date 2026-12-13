@@ -5,7 +5,7 @@
 // skipped, and nothing here may ever throw.
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-const WidgetBridge = registerPlugin('WidgetBridge');
+export const WidgetBridge = registerPlugin('WidgetBridge');
 
 function available() {
   try { return Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('WidgetBridge'); } catch { return false; }

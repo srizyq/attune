@@ -1,4 +1,5 @@
 // src/pages/Dashboard.jsx
+import { tapHaptic } from '../lib/haptics';
 import { SkeletonGroup, SkeletonLines, DashboardHeroSkeleton, DashboardMacrosSkeleton } from '../components/Skeleton';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -122,6 +123,7 @@ function WaterCard({ glasses, targetGlasses, setGlasses }) {
     longPressFired.current = false;
     pressTimer.current = setTimeout(() => {
       longPressFired.current = true;
+      tapHaptic();
       setGlasses(Math.max(0, glasses - 1));
     }, WATER_LONG_PRESS_MS);
   }
@@ -132,6 +134,7 @@ function WaterCard({ glasses, targetGlasses, setGlasses }) {
     e.stopPropagation();
     clearPressTimer();
     if (longPressFired.current) { longPressFired.current = false; return; }
+    tapHaptic();
     setGlasses(glasses + 1);
   }
 

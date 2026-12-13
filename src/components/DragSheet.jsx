@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import ModalPortal from './ModalPortal';
+import { sheetHaptic } from '../lib/haptics';
 
 // Full-screen sheet, dismissed by dragging down from the handle/header
 // (like a native iOS sheet) instead of a centered card over a backdrop —
@@ -33,6 +34,7 @@ export default function DragSheet({ title, onClose, closing, children, headerRig
       // Finish the drag the rest of the way off-screen instead of
       // snapping back then playing a separate close animation — this IS
       // the close animation, continuing from wherever the finger let go.
+      sheetHaptic();
       setDragY(window.innerHeight);
       setTimeout(onClose, 220);
     } else {

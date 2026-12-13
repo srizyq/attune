@@ -14,6 +14,7 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setSnapshot", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consumePendingUrl", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setSwipeBack", returnType: CAPPluginReturnPromise),
     ]
 
     static weak var shared: WidgetBridgePlugin?
@@ -37,6 +38,15 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         let url = WidgetBridgePlugin.pendingURL
         WidgetBridgePlugin.pendingURL = nil
         call.resolve(["url": url as Any])
+    }
+
+    // "Swipe from the left edge to go back", which the web app turns on per page.
+    @objc func setSwipeBack(_ call: CAPPluginCall) {
+        let enabled = call.getBool("enabled") ?? false
+        DispatchQueue.main.async {
+            self.bridge?.webView?.allowsBackForwardNavigationGestures = enabled
+            call.resolve()
+        }
     }
 
     static func deliver(_ url: URL) {

@@ -1,3 +1,4 @@
+import { returnToOrigin } from './siteUrl';
 import { createClient } from '@supabase/supabase-js';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
@@ -21,10 +22,10 @@ export const supabase = createClient(url, anonKey);
 // touched. Still requires that origin to be in Supabase's Redirect URLs
 // allowlist (Authentication → URL Configuration) — Supabase rejects an
 // emailRedirectTo that isn't allow-listed even when it's passed correctly.
-export const emailRedirectTo = `${window.location.origin}/dashboard`;
+export const emailRedirectTo = `${returnToOrigin()}/dashboard`;
 
 // Same allowlist requirement as emailRedirectTo above — this origin must
 // also be added to Supabase's Redirect URLs (Authentication → URL
 // Configuration), separately, since Supabase checks each redirectTo value
 // against the allowlist independently.
-export const passwordResetRedirectTo = `${window.location.origin}/reset-password`;
+export const passwordResetRedirectTo = `${returnToOrigin()}/reset-password`;

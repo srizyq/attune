@@ -8,8 +8,10 @@ import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import { deleteAccount } from './_deleteAccount.js';
 import { rateLimit, tooManyRequests } from './_rateLimit.js';
+import { handleCors, returnOrigin } from './_cors.js';
 
 export default async function handler(req, res) {
+  if (handleCors(req, res)) return;
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
     return;
@@ -63,7 +65,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const origin = req.headers.origin || `https://${req.headers.host}`;
+  const origin = returnOrigin(req);
 
   try {
     const session = await stripe.billingPortal.sessions.create({

@@ -5,6 +5,7 @@
 
 import { getFatSecretToken } from "./_fatsecretAuth.js";
 import { rateLimitByIp, tooManyRequests } from "./_rateLimit.js";
+import { handleCors } from './_cors.js';
 
 const SCOPE = "basic premier barcode";
 
@@ -14,6 +15,7 @@ async function lookupBarcode(barcode, token) {
 }
 
 export default async function handler(req, res) {
+  if (handleCors(req, res)) return;
   const barcode = req.query?.barcode;
   if (!barcode || !barcode.trim()) {
     res.status(400).json({ error: "Missing query parameter 'barcode'" });
